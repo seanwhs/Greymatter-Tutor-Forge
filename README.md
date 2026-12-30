@@ -1,64 +1,54 @@
-# TutorForge 2
+# TutorForge
 
-**The operating system for independent tutors and small tutoring teams.**
+Run small classes that actually fill — seats, sessions, homework, and parent updates in one place.
 
-Run small-group classes (5–12 learners) with roster + waitlist, sessions, attendance, homework check-offs, parent portal magic links, and WhatsApp reminders — in one calm workspace.
+## What's new in this build
 
-## What’s new in v2
-
-- **Full redesign** — sidebar navigation, dashboard with KPIs, modern Tailwind UI, dark mode
-- **Proper routing** — React Router, deep links, dedicated pages for Classes / Calendar / Teams / Reminders
-- **Class detail** — tabbed roster, sessions, homework, materials with seat progress bars
-- **Parent portal** — polished public view for attendance, homework, materials
-- **Architecture** — feature-based folders, shared design system, typed API client
-- **Same backend** — Clerk auth, Neon Postgres + Drizzle, Vercel serverless functions
+- **Improved landing page** — stronger hero, feature cards, bottom CTA
+- **Logo always links home** (`/`) on landing and inside the app
+- **Day / night toggle** — sun/moon button on landing + app shell (persists via `localStorage` key `tf-theme`)
 
 ## Stack
 
-| Layer | Tech |
-|-------|------|
-| Frontend | Vite · React 19 · React Router · TanStack Query · Tailwind CSS 4 · Lucide |
-| Auth | Clerk |
-| Database | Neon Postgres · Drizzle ORM |
-| Forms | React Hook Form · Zod |
-| Deploy | Vercel |
+- Vite + React 19 + TypeScript
+- Tailwind CSS v4
+- Clerk auth
+- React Router + TanStack Query
+- Vercel serverless API (`/api/*`)
+- Neon Postgres
 
 ## Setup
 
 ```bash
-cp .env.example .env   # fill Clerk + Neon pooled URL
+cp .env.example .env
+# fill VITE_CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY, DATABASE_URL
+
 npm install
-npm run db:generate && npm run db:migrate
-# optional: SEED_USER_ID=user_xxx npm run db:seed
-npx vercel dev
+npm run dev
 ```
 
-Parent portal routes are public (`/api/parent/:token` and SPA path `/p/:token`). Keep `vercel.json` rewrite so deep links work.
+### Neon tables
 
-## App structure
+Paste the SQL from `db/schema.sql` into the Neon SQL Editor (or run the migrations in `db/migrations/`).
 
-```
-src/
-  components/     # UI primitives + AppShell
-  features/
-    dashboard/    # KPI overview
-    classes/      # List + detail (roster, sessions, homework, materials)
-    sessions/     # Calendar across classes
-    orgs/         # Multi-tutor teams
-    reminders/    # WhatsApp + webhooks
-    parent/       # Public parent portal
-  lib/            # types, api client, utils
-api/              # Vercel serverless routes
-db/               # Drizzle schema + migrations
-```
+### Deploy (Vercel)
 
-## Core concepts
+1. Set env vars: `VITE_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `DATABASE_URL` (pooled Neon string).
+2. Deploy. `vercel.json` rewrites SPA routes to `index.html`.
 
-- **Floor / cap** — Class opens when confirmed seats ≥ floor; caps at max. Waitlist auto-promotes.
-- **Parent links** — Token-based magic links; no login required for parents.
-- **Teams** — Organisations with invite codes; roles: owner · admin · tutor.
-- **Reminders** — One-tap `wa.me` deep links; optional outbound webhooks.
+## Routes
 
-## Licence
+| Path | Description |
+|------|-------------|
+| `/` | Landing (signed-out) → redirects to `/app` when signed in |
+| `/app` | Dashboard |
+| `/app/classes` | Cohort list |
+| `/app/classes/:id` | Cohort detail |
+| `/app/calendar` | Sessions |
+| `/app/orgs` | Teams / orgs |
+| `/app/reminders` | Reminder log |
+| `/p/:token` | Public parent portal |
 
-MIT
+## Note on app pages
+
+Dashboard, Classes, etc. are functional shells wired to the same routes as production. Hook them to the existing `/api/cohorts`, `/api/orgs`, etc. endpoints (already included under `api/`) to restore full data.
