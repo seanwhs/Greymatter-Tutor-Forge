@@ -24,7 +24,7 @@ export async function requireAuth(req: Request) {
 
 export async function body<T>(req: Request, schema: z.ZodType<T>): Promise<T> {
   const r = schema.safeParse(await req.json().catch(() => null))
-  if (!r.success) throw new ApiError(400, 'invalid', 'Check the form', z.flattenError(r.error).fieldErrors)
+  if (!r.success) throw new ApiError(400, 'invalid', 'Check the form', r.error.flatten().fieldErrors)
   return r.data
 }
 
