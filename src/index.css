@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+/* The theme toggle sets .dark on <html>. Without this Tailwind only ever listens to the OS, so the day/night button does nothing. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Deep register-book green: hero panel + footer ground. */
+  --color-ink: #052a21;
 
   --color-brand-50: #ecfdf5;
   --color-brand-100: #d1fae5;
@@ -67,5 +74,93 @@
   }
   .label {
     @apply mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-1.5 py-0.5 text-[11px] font-medium leading-none;
+  }
+}
+
+@layer components {
+  /* Faint horizontal rules, like the page of a class register. */
+  .lp-ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      color-mix(in oklab, var(--color-brand-600) 12%, transparent) 31px,
+      color-mix(in oklab, var(--color-brand-600) 12%, transparent) 32px
+    );
+  }
+  .lp-dark-ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      color-mix(in oklab, var(--color-brand-300) 14%, transparent) 31px,
+      color-mix(in oklab, var(--color-brand-300) 14%, transparent) 32px
+    );
+  }
+  .lp-eyebrow {
+    @apply flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-brand-700 dark:text-brand-300;
+  }
+  .lp-eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-brand-500;
+  }
+  .lp-num {
+    @apply font-mono text-xs font-medium tabular-nums text-brand-700 dark:text-brand-300;
+  }
+  .lp-seat {
+    @apply flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5
+      text-xs font-medium text-slate-700 transition-colors duration-500
+      dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200;
+  }
+  .lp-seat-filled {
+    @apply border-brand-200 bg-brand-50 text-brand-900 dark:border-brand-800 dark:bg-brand-950 dark:text-brand-100;
+  }
+  .lp-seat-promoted {
+    animation: lp-pop 1.2s ease-out;
+  }
+  .lp-seat-open {
+    @apply border-dashed bg-transparent text-slate-400 dark:text-slate-500;
+  }
+  .lp-reveal {
+    @apply opacity-0 translate-y-5;
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lp-reveal-in {
+    @apply opacity-100 translate-y-0;
+  }
+  .lp-card {
+    @apply rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900;
+  }
+  .lp-anchor {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@keyframes lp-pop {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-brand-500) 55%, transparent);
+    transform: translateY(3px) scale(0.98);
+  }
+  60% {
+    box-shadow: 0 0 0 6px transparent;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-seat-promoted {
+    animation: none;
+  }
+  .lp-reveal {
+    @apply opacity-100 translate-y-0;
+    transition: none;
   }
 }
