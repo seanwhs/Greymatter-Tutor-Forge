@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { SignedIn, SignedOut, useAuth } from "@clerk/react";
+import { ClerkLoaded, ClerkLoading, useAuth } from "@clerk/react";
 import { Landing } from "./features/Landing";
 import { AppShell } from "./components/AppShell";
 
@@ -26,17 +26,25 @@ const ParentPortalPage = lazy(() =>
   import("./features/parent/ParentPortal").then((m) => ({ default: m.ParentPortalPage }))
 );
 
+function Splash() {
+  return (
+    <div className="flex min-h-dvh items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" />
+    </div>
+  );
+}
+
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { isLoaded, isSignedIn } = useAuth();
-  if (!isLoaded) {
-    return (
-      <div className="flex min-h-dvh items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" />
-      </div>
-    );
-  }
+  if (!isLoaded) return <Splash />;
   if (!isSignedIn) return <Navigate to="/" replace />;
   return <>{children}</>;
+}
+
+function HomeGate() {
+  const { isSignedIn } = useAuth();
+  if (isSignedIn) return <Navigate to="/app" replace />;
+  return <Landing />;
 }
 
 function Fallback() {
@@ -51,12 +59,12 @@ export default function App() {
           path="/"
           element={
             <>
-              <SignedOut>
-                <Landing />
-              </SignedOut>
-              <SignedIn>
-                <Navigate to="/app" replace />
-              </SignedIn>
+              <ClerkLoading>
+                <Splash />
+              </ClerkLoading>
+              <ClerkLoaded>
+                <HomeGate />
+              </ClerkLoaded>
             </>
           }
         />
