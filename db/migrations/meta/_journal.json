@@ -15,6 +15,13 @@
       "when": 1798637424553,
       "tag": "0001_left_galactus",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798671251332,
+      "tag": "0002_color_column",
+      "breakpoints": true
     }
   ]
 }
