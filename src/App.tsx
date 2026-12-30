@@ -1,27 +1,29 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { SignedIn, SignedOut, useAuth } from "@clerk/clerk-react";
-import { Landing } from "./pages/Landing";
+import { SignedIn, SignedOut, useAuth } from "@clerk/react";
+import { Landing } from "./features/Landing";
 import { AppShell } from "./components/AppShell";
-import { ParentPortalPage } from "./pages/ParentPortal";
 
 const Dashboard = lazy(() =>
-  import("./pages/Dashboard").then((m) => ({ default: m.Dashboard }))
+  import("./features/dashboard/Dashboard").then((m) => ({ default: m.Dashboard }))
 );
 const ClassesPage = lazy(() =>
-  import("./pages/ClassesPage").then((m) => ({ default: m.ClassesPage }))
+  import("./features/classes/ClassesPage").then((m) => ({ default: m.ClassesPage }))
 );
 const ClassDetail = lazy(() =>
-  import("./pages/ClassDetail").then((m) => ({ default: m.ClassDetail }))
+  import("./features/classes/ClassDetail").then((m) => ({ default: m.ClassDetail }))
 );
 const OrgsPage = lazy(() =>
-  import("./pages/OrgsPage").then((m) => ({ default: m.OrgsPage }))
+  import("./features/orgs/OrgsPage").then((m) => ({ default: m.OrgsPage }))
 );
 const CalendarPage = lazy(() =>
-  import("./pages/CalendarPage").then((m) => ({ default: m.CalendarPage }))
+  import("./features/sessions/CalendarPage").then((m) => ({ default: m.CalendarPage }))
 );
 const RemindersPage = lazy(() =>
-  import("./pages/RemindersPage").then((m) => ({ default: m.RemindersPage }))
+  import("./features/reminders/RemindersPage").then((m) => ({ default: m.RemindersPage }))
+);
+const ParentPortalPage = lazy(() =>
+  import("./features/parent/ParentPortal").then((m) => ({ default: m.ParentPortalPage }))
 );
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
@@ -58,7 +60,14 @@ export default function App() {
             </>
           }
         />
-        <Route path="/p/:token" element={<ParentPortalPage />} />
+        <Route
+          path="/p/:token"
+          element={
+            <Suspense fallback={<Fallback />}>
+              <ParentPortalPage />
+            </Suspense>
+          }
+        />
         <Route
           path="/app"
           element={

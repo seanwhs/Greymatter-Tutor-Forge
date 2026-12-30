@@ -1,37 +1,107 @@
 import { SignInButton } from '@clerk/react'
+import { Logo } from '@/components/Logo'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import { Button } from '@/components/ui'
 
 const steps = [
-  ['Fill the class', 'Set a minimum to open and a seat cap. Extra learners join a waitlist and move up when a seat frees.'],
-  ['Run the lesson', 'Mark attendance as you log a session, then track each learner’s homework in one grid.'],
-  ['Keep parents close', 'Share a private link to attendance and homework, and send reminders through WhatsApp.'],
+  {
+    num: '01',
+    title: 'Fill the class',
+    body: 'Set a minimum to open and a seat cap. Extra learners join a waitlist and move up the moment a seat frees.',
+  },
+  {
+    num: '02',
+    title: 'Run the lesson',
+    body: 'Mark attendance the second you log a session, then track every learner’s homework in one clean grid.',
+  },
+  {
+    num: '03',
+    title: 'Keep parents close',
+    body: 'Share a private link to attendance & homework, and fire WhatsApp reminders without leaving the app.',
+  },
 ]
 
 export function Landing() {
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-16">
-      <header className="flex items-center justify-between py-5">
-        <span className="text-lg font-bold text-brand-700 dark:text-brand-300">TutorForge</span>
-        <SignInButton mode="modal"><Button variant="secondary" size="sm">Sign in</Button></SignInButton>
+    <div className="min-h-dvh">
+      <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-5">
+        <Logo />
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <SignInButton mode="modal">
+            <Button variant="secondary" size="sm">
+              Sign in
+            </Button>
+          </SignInButton>
+        </div>
       </header>
 
-      <main>
-        <section className="rounded-3xl bg-brand-800 px-6 py-14 text-white sm:px-12">
-          <h1 className="max-w-2xl text-4xl font-bold sm:text-6xl">Run small classes that actually fill.</h1>
-          <p className="mt-4 max-w-xl text-lg text-brand-100">For independent tutors and small teams: seats, sessions, homework and parent updates in one place.</p>
-          <SignInButton mode="modal"><button className="btn btn-lg mt-8 bg-white text-brand-800">Start free</button></SignInButton>
+      <main className="mx-auto max-w-5xl px-4 pb-24">
+        <section className="relative overflow-hidden rounded-3xl bg-brand-800 px-6 py-16 text-white sm:px-12 sm:py-20">
+          <div className="relative z-10 max-w-2xl">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-200">
+              For independent tutors & small teams
+            </p>
+            <h1 className="font-display text-4xl font-bold leading-[1.1] sm:text-6xl">
+              Run small classes that actually fill.
+            </h1>
+            <p className="mt-5 max-w-lg text-lg text-brand-100">
+              Seats, sessions, homework and parent updates — all in one calm place. No more scattered spreadsheets and WhatsApp chaos.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <SignInButton mode="modal">
+                <button
+                  type="button"
+                  className="btn btn-lg bg-white text-brand-800 hover:bg-brand-50"
+                >
+                  Start free
+                </button>
+              </SignInButton>
+              <a
+                href="#how"
+                className="btn btn-lg border border-white/30 text-white hover:bg-white/10"
+              >
+                See how it works
+              </a>
+            </div>
+          </div>
+          <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand-600/40 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-brand-500/30 blur-3xl" />
         </section>
 
-        <ol className="mt-10 grid gap-4 sm:grid-cols-3">
-          {steps.map(([title, text], i) => (
-            <li key={title} className="card">
-              <p className="text-sm font-bold text-brand-600">{i + 1}</p>
-              <h2 className="mt-1 text-xl font-bold">{title}</h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{text}</p>
+        <ol id="how" className="mt-12 grid gap-5 sm:grid-cols-3">
+          {steps.map((s) => (
+            <li
+              key={s.num}
+              className="card group transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <p className="text-xs font-bold tracking-wider text-brand-600">{s.num}</p>
+              <h2 className="mt-2 font-display text-xl font-bold">{s.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                {s.body}
+              </p>
             </li>
           ))}
         </ol>
+
+        <section className="mt-20 rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center dark:border-slate-700 dark:bg-slate-900 sm:px-12">
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">
+            Ready to fill your next class?
+          </h2>
+          <p className="mx-auto mt-3 max-w-md text-slate-600 dark:text-slate-400">
+            Free to start. No credit card. Takes less than a minute.
+          </p>
+          <SignInButton mode="modal">
+            <Button className="mt-6 btn-lg">Create your first cohort</Button>
+          </SignInButton>
+        </section>
       </main>
+
+      <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-slate-800">
+        <Logo className="inline text-base" />
+        <span className="mx-2">·</span>
+        Built for tutors who hate admin
+      </footer>
     </div>
   )
 }

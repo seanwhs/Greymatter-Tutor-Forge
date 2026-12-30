@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { UserButton } from "@clerk/clerk-react";
+import { UserButton } from "@clerk/react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
